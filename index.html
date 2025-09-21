@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Qadrein — The Dua Book</title>
+  <meta name="description" content="Qadrein — The Dua Book. Authentic duas from Qur’an & Sunnah presented in a premium, minimal, and uplifting format." />
+
+  <!-- Fonts & Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: "#F9F7F3",
+            ivory: "#FFFDFB",
+            blush: "#FFE9F0",
+            pinkSoft: "#FDDDE6",
+            pink: "#F7B2C4",
+            rose: "#F06292",
+            ink: "#2C2A29",
+            slate: "#4B4A49",
+            line: "rgba(0,0,0,.08)"
+          },
+          fontFamily: {
+            sans: ['Inter','system-ui','-apple-system','Segoe UI','Roboto','Ubuntu','sans-serif'],
+            display: ['Cormorant Garamond','serif']
+          },
+          boxShadow: {
+            xs: "0 2px 10px rgba(0,0,0,.05)",
+            soft: "0 8px 30px rgba(0,0,0,.08)",
+            glow: "0 8px 32px rgba(240,98,146,.25)",
+            halo: "0 0 0 8px rgba(240,98,146,.15), 0 16px 40px rgba(0,0,0,.10)"
+          },
+          keyframes: {
+            fadeUp: { '0%': {opacity:0, transform:'translateY(22px)'}, '100%': {opacity:1, transform:'translateY(0)'} },
+            fade:   { '0%': {opacity:0}, '100%': {opacity:1} },
+            floatY: { '0%': {transform:'translateY(0)'}, '100%': {transform:'translateY(-12px)'} },
+            floatX: { '0%': {transform:'translateX(0)'}, '100%': {transform:'translateX(10px)'} },
+            shimmer:{ '0%': {backgroundPosition:'200% 0'}, '100%': {backgroundPosition:'-200% 0'} },
+            pulseRing: {'0%':{boxShadow:'0 0 0 0 rgba(240,98,146,.35)'},
+                        '80%':{boxShadow:'0 0 0 24px rgba(240,98,146,0)'},
+                        '100%':{boxShadow:'0 0 0 0 rgba(240,98,146,0)'} }
+          },
+          animation: {
+            fadeUp: "fadeUp .9s cubic-bezier(.21,1,.2,1) forwards",
+            fade: "fade .9s ease forwards",
+            floatY: "floatY 6s ease-in-out infinite alternate",
+            floatX: "floatX 5s ease-in-out infinite alternate",
+            shimmer: "shimmer 1.6s linear infinite",
+            pulseRing: "pulseRing 2.6s ease-out infinite"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root{
+      --ink:#2C2A29; --rose:#F06292; --line:rgba(0,0,0,.08);
+      --beige:#F9F7F3; --ivory:#FFFDFB; --pink:#F7B2C4; --blush:#FFE9F0;
+    }
+    html{scroll-behavior:smooth}
+    /* Scroll progress bar */
+    #scrollbar{position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#F06292,#F7B2C4); z-index:70}
+    /* Nav glass */
+    .nav-veil{backdrop-filter: blur(14px); background: rgba(255,255,255,.85); border-bottom:1px solid var(--line)}
+    .nav-veil.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    /* Reveal on scroll */
+    .sa{opacity:0; transform:translateY(18px); transition:opacity .8s ease, transform .8s ease}
+    .sa.in{opacity:1; transform:none}
+    .sa.stagger > *{opacity:0; transform:translateY(18px); transition:all .8s ease}
+    .sa.stagger.in > *{opacity:1; transform:none}
+    .sa.stagger.in > *:nth-child(1){transition-delay:.08s}
+    .sa.stagger.in > *:nth-child(2){transition-delay:.16s}
+    .sa.stagger.in > *:nth-child(3){transition-delay:.24s}
+    .sa.stagger.in > *:nth-child(4){transition-delay:.32s}
+    .sa.stagger.in > *:nth-child(5){transition-delay:.40s}
+    .sa.stagger.in > *:nth-child(6){transition-delay:.48s}
+    /* Button sheen */
+    .btn{position:relative; overflow:hidden}
+    .btn::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); transform:translateX(-100%)}
+    .btn:hover::after{animation:shimmer 1.2s linear}
+    /* Section subtle grid */
+    .gridbg{
+      background-image: linear-gradient(to right, rgba(44,42,41,.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(44,42,41,.06) 1px, transparent 1px);
+      background-size: 26px 26px, 26px 26px;
+    }
+    /* Hero orbs */
+    .orb{filter: blur(40px); opacity:.55}
+    /* Quote bar */
+    .quote-bar{background:linear-gradient(90deg, rgba(240,98,146,.12), rgba(247,178,196,.1), rgba(240,98,146,.12));}
+    /* Talentronaut badge style */
+    .badge-tilt{transform: perspective(600px) rotateX(8deg) rotateY(-8deg)}
+    @media (prefers-reduced-motion: reduce){
+      .animate-floatY,.animate-floatX,.animate-shimmer{animation:none !important}
+      .sa,.sa.stagger > *{transition:none !important}
+    }
+  </style>
+</head>
+
+<body class="bg-beige text-[var(--ink)] font-sans antialiased selection:bg-pink selection:text-[var(--ink)]">
+  <!-- Progress bar -->
+  <div id="scrollbar"></div>
+
+  <!-- ============================ NAVIGATION ============================ -->
+  <header id="nav" class="nav-veil fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+       <!-- Brand mark with logo placeholder + graceful fallback -->
+<a href="#home" class="flex items-center gap-3 group">
+  <div class="relative h-10 w-10 rounded-xl bg-blush ring-1 ring-[var(--line)] shadow-xs overflow-hidden">
+    <!-- 🔁 Put your logo file here -->
+    <img
+      src="companylogo.png"    
+      alt="Qadrein logo"
+      class="h-full w-full object-contain p-1.5"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+    />
+
+    <!-- Fallback monogram shown only if image fails to load -->
+    <div class="hidden absolute inset-0 place-items-center">
+      <span class="font-display text-lg font-bold text-rose">Q</span>
+    </div>
+
+    <!-- Soft pulse ring effect -->
+    <span class="pointer-events-none absolute -inset-1 rounded-xl bg-white/40 animate-pulseRing"></span>
+  </div>
+
+  <div>
+    <div class="font-display text-2xl leading-tight font-bold text-rose tracking-wide">Qadrein</div>
+    <div class="hidden sm:block text-xs -mt-1 text-slate/70 tracking-wide">The Dua Book</div>
+  </div>
+</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-[15px]">
+        <a href="#about" class="hover:text-rose transition-colors">About</a>
+        <a href="#features" class="hover:text-rose">Features</a>
+        <a href="#preview" class="hover:text-rose">Preview</a>
+        <a href="#testimonials" class="hover:text-rose">Love</a>
+        <a href="#faq" class="hover:text-rose">FAQ</a>
+        <a href="#pricing" class="btn rounded-full bg-rose text-white px-4 py-2 shadow-halo hover:shadow-glow">Get the Book</a>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden rounded-lg border border-[var(--line)] px-3 py-2">Menu</button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-[var(--line)] bg-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 grid gap-2">
+        <a href="#about" class="py-2">About</a>
+        <a href="#features" class="py-2">Features</a>
+        <a href="#preview" class="py-2">Preview</a>
+        <a href="#testimonials" class="py-2">Love</a>
+        <a href="#faq" class="py-2">FAQ</a>
+        <a href="#pricing" class="mt-2 btn rounded-lg bg-rose text-white px-4 py-3 text-center font-semibold">Get the Book</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section id="home" class="relative overflow-hidden pt-24 md:pt-28 lg:pt-32">
+    <!-- soft orbs -->
+    <div class="absolute -top-16 -left-10 w-72 h-72 rounded-full bg-pink/60 orb"></div>
+    <div class="absolute top-24 -right-10 w-80 h-80 rounded-full bg-rose/40 orb"></div>
+    <div class="absolute bottom-10 left-1/3 w-72 h-72 rounded-full bg-blush/80 orb"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- copy -->
+        <div class="sa">
+          <p class="uppercase tracking-[.25em] text-rose/80 text-xs font-semibold">a minimal dua companion</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight mt-3">The Dua Book</h1>
+          <p class="mt-4 text-lg text-slate/80 max-w-xl">
+            Authentic duas from Qur’an & Sunnah curated with references and crafted in a clean, modern layout to inspire
+            reflection, calm, and daily remembrance.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#pricing" class="btn rounded-full bg-rose text-white px-6 py-3 font-semibold shadow-halo hover:shadow-glow">Buy Now</a>
+            <a href="#preview" class="btn rounded-full border border-[var(--line)] bg-white px-6 py-3">See Preview</a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-4 sa stagger">
+            <div class="rounded-2xl bg-white/70 ring-1 ring-[var(--line)] p-4 text-center shadow-xs">
+              <div class="text-xl font-bold text-rose">100%+</div>
+              <div class="text-xs text-slate/70 mt-1">Authentic Duas</div>
+            </div>
+            <div class="rounded-2xl bg-white/70 ring-1 ring-[var(--line)] p-4 text-center shadow-xs">
+              <div class="text-xl font-bold text-rose">3</div>
+              <div class="text-xs text-slate/70 mt-1">Layouts (A4/Mobile/Print)</div>
+            </div>
+            <div class="rounded-2xl bg-white/70 ring-1 ring-[var(--line)] p-4 text-center shadow-xs">
+              <div class="text-xl font-bold text-rose">∞</div>
+              <div class="text-xs text-slate/70 mt-1">Calm & Clarity</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- book mock -->
+        <div class="relative sa">
+          <div class="rounded-[28px] overflow-hidden ring-1 ring-[var(--line)] bg-ivory shadow-soft animate-floatY">
+            <img class="w-full h-full object-cover aspect-[4/3]" alt="Book mock"
+                 src="book4.webp" />
+          </div>
+
+          <!-- floating sticker -->
+        
+          </div>
+        </div>
+      </div>
+
+      <!-- quote bar -->
+      <div class="quote-bar mt-14 rounded-2xl ring-1 ring-[var(--line)] p-4 text-center shadow-xs sa">
+        <p class="text-sm sm:text-base text-slate/80">
+          “My Lord, expand for me my chest and ease my task.” <span class="text-rose">— Qur’an 20:25–26</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section id="about" class="py-18 md:py-24 bg-ivory relative">
+    <div class="absolute inset-0 gridbg opacity-70"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Why Qadrein?</h2>
+        <p class="mt-3 text-slate/80 max-w-2xl mx-auto">
+          A premium digital resource with authenticity, clarity and beauty at its core.
+        </p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6 sa stagger">
+        <article class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft hover:shadow-glow transition">
+          <div class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-blush grid place-items-center text-rose"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M20 7H4v10h16V7ZM4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 4h8v2H8V9Z"/></svg></span>
+            <h3 class="font-semibold text-lg">Authentic & Referenced</h3>
+          </div>
+          <p class="text-sm text-slate/80 mt-3">Duas compiled with sources from Qur’an & Sunnah, double-checked for accuracy.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft hover:shadow-glow transition">
+          <div class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-blush grid place-items-center text-rose"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M5 3h14v2H5V3Zm0 4h14v2H5V7Zm0 4h14v2H5v-2Zm0 4h10v2H5v-2Z"/></svg></span>
+            <h3 class="font-semibold text-lg">Minimal Typography</h3>
+          </div>
+          <p class="text-sm text-slate/80 mt-3">Whitespace-first layouts with balanced Arabic, transliteration and meaning.</p>
+        </article>
+
+        <article class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft hover:shadow-glow transition">
+          <div class="flex items-center gap-3">
+            <span class="h-10 w-10 rounded-xl bg-blush grid place-items-center text-rose"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h10v2H4v-2Z"/></svg></span>
+            <h3 class="font-semibold text-lg">Made for Screens & Print</h3>
+          </div>
+          <p class="text-sm text-slate/80 mt-3">Phone-friendly and print-ready files included in premium package.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section id="features" class="py-18 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Inside the Book</h2>
+        <p class="mt-3 text-slate/80">Sections designed for everyday life, reflection and growth.</p>
+      </header>
+
+      <div class="mt-12 grid lg:grid-cols-2 gap-8 items-stretch">
+        <div class="grid gap-4 sa stagger">
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Morning & Evening</div>
+            <p class="text-sm text-slate/80">Daily duas that anchor your routine.</p>
+          </div>
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Gratitude & Patience</div>
+            <p class="text-sm text-slate/80">For hearts seeking steadiness and grace.</p>
+          </div>
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Stress & Protection</div>
+            <p class="text-sm text-slate/80">Words of comfort and safeguarding.</p>
+          </div>
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Seeking Guidance</div>
+            <p class="text-sm text-slate/80">Duas for clarity, tawakkul and hope.</p>
+          </div>
+        </div>
+
+        <div class="rounded-[28px] bg-ivory ring-1 ring-[var(--line)] p-7 shadow-soft relative sa">
+          <div class="absolute -top-6 -right-6 h-20 w-20 rounded-full bg-pink/70 orb"></div>
+          <h3 class="font-display text-2xl">Design Philosophy</h3>
+          <p class="mt-2 text-slate/80">We balance tradition with modern minimalism. Arabic is set with generous line height, transliterations are clear, and meanings are concise.</p>
+
+          <div class="mt-6 rounded-xl overflow-hidden ring-1 ring-[var(--line)]">
+            <img src="book.jpg"
+                 alt="Clean layout preview" class="w-full h-full object-cover">
+          </div>
+
+          <div class="mt-4 grid sm:grid-cols-3 gap-3 text-center text-sm">
+            <div class="rounded-xl bg-white ring-1 ring-[var(--line)] p-3">Readable Arabic</div>
+            <div class="rounded-xl bg-white ring-1 ring-[var(--line)] p-3">Gentle Colors</div>
+            <div class="rounded-xl bg-white ring-1 ring-[var(--line)] p-3">Sunnah-First</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PREVIEW ============================ -->
+  <section id="preview" class="py-18 md:py-24 bg-ivory relative overflow-hidden">
+    <div class="absolute inset-0 opacity-70 gridbg"></div>
+    <div class="absolute -left-8 -top-10 w-72 h-72 rounded-full bg-pink/50 orb"></div>
+    <div class="absolute -right-10 bottom-0 w-80 h-80 rounded-full bg-blush orb"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Sneak Peek</h2>
+        <p class="mt-3 text-slate/80">Glance at a few pages from the digital edition.</p>
+      </header>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sa stagger">
+        <img class="rounded-2xl shadow-soft ring-1 ring-[var(--line)] hover:shadow-glow transition"
+             src="book1.jpg" alt="">
+        <img class="rounded-2xl shadow-soft ring-1 ring-[var(--line)] hover:shadow-glow transition"
+             src="book5.jpeg" alt="">
+        <img class="rounded-2xl shadow-soft ring-1 ring-[var(--line)] hover:shadow-glow transition"
+             src="dua.webp" alt="">
+      </div>
+
+      <!-- animated marquee -->
+      <div class="mt-12 overflow-hidden ring-1 ring-[var(--line)] rounded-xl bg-white">
+        <div class="whitespace-nowrap animate-[scroll_30s_linear_infinite] py-3 text-sm text-slate/70">
+          <span class="mx-6">Arabic • Transliteration • Meaning</span>
+          <span class="mx-6">Clean References</span>
+          <span class="mx-6">Morning & Evening</span>
+          <span class="mx-6">Protection • Gratitude</span>
+          <span class="mx-6">Optimized for Phone & Print</span>
+          <span class="mx-6">Calm • Reflection • Presence</span>
+        </div>
+      </div>
+      <style>
+        @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+      </style>
+    </div>
+  </section>
+
+  <!-- ============================ TESTIMONIALS ============================ -->
+  <section id="testimonials" class="py-18 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Loved by Readers</h2>
+        <p class="mt-3 text-slate/80">Early feedback from our community.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-6 sa stagger">
+        <blockquote class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+          <p class="italic leading-relaxed">“Precise, calm, and beautifully designed. It’s the dua book I keep open on my phone.”</p>
+          <footer class="mt-4 text-sm text-slate/70">— Aisha</footer>
+        </blockquote>
+        <blockquote class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+          <p class="italic leading-relaxed">“References are clear and layout is peaceful. Helps me focus rather than scroll.”</p>
+          <footer class="mt-4 text-sm text-slate/70">— Yusuf</footer>
+        </blockquote>
+        <blockquote class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+          <p class="italic leading-relaxed">“Minimal yet warm. Love the print option for my study corner.”</p>
+          <footer class="mt-4 text-sm text-slate/70">— Zahra</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section id="faq" class="py-18 md:py-24 bg-ivory">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">FAQ</h2>
+      </header>
+
+      <div class="mt-8 divide-y divide-[var(--line)] rounded-2xl ring-1 ring-[var(--line)] bg-white shadow-soft sa">
+        <details class="group p-5">
+          <summary class="cursor-pointer list-none flex items-center justify-between">
+            <span class="font-medium">Is the book entirely authentic?</span>
+            <span class="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate/80">Yes. Duas are sourced from Qur’an & authentic Sunnah with references noted.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="cursor-pointer list-none flex items-center justify-between">
+            <span class="font-medium">What formats do I receive?</span>
+            <span class="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate/80">PDF for desktop/tablet and a phone-friendly version. Premium includes print-ready layout.</p>
+        </details>
+        <details class="group p-5">
+          <summary class="cursor-pointer list-none flex items-center justify-between">
+            <span class="font-medium">Will there be updates?</span>
+            <span class="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate/80">Yes. Minor corrections for Standard; lifetime updates for Premium.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRICING ============================ -->
+  <section id="pricing" class="py-18 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Get the Book</h2>
+        <p class="mt-3 text-slate/80">Choose the edition that fits your needs.</p>
+      </header>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-6 items-stretch sa stagger">
+        <!-- Standard -->
+        <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-8 shadow-soft hover:shadow-glow transition relative">
+          <div class="absolute -top-4 -right-4 h-16 w-16 bg-pink/60 rounded-full orb"></div>
+          <div class="text-sm uppercase tracking-widest text-rose/80 font-semibold">Standard</div>
+          <div class="mt-2 text-4xl font-extrabold">₹499</div>
+          <p class="text-slate/80 mt-2">Great for daily readers.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate/80">
+            <li>• Full PDF (desktop & mobile)</li>
+            <li>• Clean references</li>
+            <li>• Minor updates</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block btn rounded-xl bg-rose text-white px-5 py-3 shadow-halo">Buy Standard</a>
+        </div>
+
+        <!-- Premium -->
+        <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-8 shadow-soft hover:shadow-glow transition relative">
+          <div class="absolute -top-4 -left-4 h-16 w-16 bg-rose/60 rounded-full orb"></div>
+          <div class="text-sm uppercase tracking-widest text-rose/80 font-semibold">Premium</div>
+          <div class="mt-2 text-4xl font-extrabold">₹899</div>
+          <p class="text-slate/80 mt-2">For highlights, printing & lifetime access.</p>
+          <ul class="mt-4 space-y-2 text-sm text-slate/80">
+            <li>• Everything in Standard</li>
+            <li>• Print-ready layout</li>
+            <li>• Lifetime updates</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block btn rounded-xl bg-rose text-white px-5 py-3 shadow-halo">Buy Premium</a>
+        </div>
+      </div>
+
+      <!-- Guarantee -->
+      <div class="mt-8 rounded-2xl bg-ivory ring-1 ring-[var(--line)] p-6 text-center shadow-xs sa">
+        <p class="text-sm text-slate/80">Simple promise: If you don’t find it helpful, we’ll make it right.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section id="contact" class="py-18 md:py-24 bg-ivory relative">
+    <div class="absolute inset-0 gridbg opacity-70"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="text-center sa">
+        <h2 class="font-display text-3xl sm:text-4xl text-rose">Say Salaam</h2>
+        <p class="mt-3 text-slate/80">Questions, collaborations, or bulk licenses — we’d love to hear from you.</p>
+      </header>
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-8 items-start">
+        <form class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft grid gap-4 sa">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="w-full rounded-lg border border-[var(--line)] px-4 py-3 focus:ring-2 focus:ring-rose/40 outline-none" placeholder="Your Name" required />
+            <input class="w-full rounded-lg border border-[var(--line)] px-4 py-3 focus:ring-2 focus:ring-rose/40 outline-none" type="email" placeholder="Email" required />
+          </div>
+          <input class="rounded-lg border border-[var(--line)] px-4 py-3 focus:ring-2 focus:ring-rose/40 outline-none" placeholder="Subject (optional)"/>
+          <textarea rows="5" class="rounded-lg border border-[var(--line)] px-4 py-3 focus:ring-2 focus:ring-rose/40 outline-none" placeholder="Message"></textarea>
+          <button class="btn rounded-lg bg-rose text-white px-6 py-3 font-semibold shadow-halo hover:shadow-glow">Send Message</button>
+        </form>
+
+        <div class="sa space-y-5">
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Email</div>
+            <a class="text-rose underline" href="mailto:hello@qadrein.com">hello@qadrein.com</a>
+            <p class="text-sm text-slate/80 mt-2">We usually reply within 24 hours.</p>
+          </div>
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Social</div>
+            <div class="mt-2 flex flex-wrap gap-3">
+              <a href="#" class="btn rounded-full border border-[var(--line)] px-4 py-2 text-sm">Instagram</a>
+              <a href="#" class="btn rounded-full border border-[var(--line)] px-4 py-2 text-sm">Twitter / X</a>
+              <a href="#" class="btn rounded-full border border-[var(--line)] px-4 py-2 text-sm">YouTube</a>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white ring-1 ring-[var(--line)] p-6 shadow-soft">
+            <div class="font-semibold">Press & Partnerships</div>
+            <p class="text-sm text-slate/80 mt-1">We welcome features, reviews and institutional licensing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="border-t border-[var(--line)] bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm text-slate/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© <span id="y"></span> Qadrein — The Dua Book. All rights reserved.</div>
+      <nav class="flex items-center gap-5">
+        <a href="#about" class="hover:text-rose">About</a>
+        <a href="#pricing" class="hover:text-rose">Pricing</a>
+        <a href="https://www.talentronaut.in/" target="_blank" class="underline hover:text-rose">Designed by Talentronaut Technologies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================ FLOATING TALENTRONAUT BADGE ============================ -->
+  <!-- Replace the <img src> with your actual Talentronaut logo if available -->
+  <a href="https://www.talentronaut.in/" target="_blank" aria-label="Talentronaut Technologies" class="group fixed right-5 bottom-5 z-50">
+    <div class="relative isolate">
+      <div class="absolute -inset-4 rounded-full bg-rose/25 blur-2xl opacity-90 group-hover:opacity-100 transition"></div>
+      <div class="relative h-[98px] w-[98px] rounded-2xl bg-white/90 border border-[var(--line)] shadow-halo grid place-items-center btn badge-tilt">
+       
+        <!-- Place your PNG/SVG logo here -->
+        <img src="logo.jpg"
+             alt="Talentronaut" class="relative h-12 w-12 object-contain opacity-90 group-hover:opacity-100 transition" />
+      </div>
+    </div>
+    <span class="block text-[11px] mt-2 text-slate/80 text-center">Designed by Talentronaut</span>
+  </a>
+
+  <!-- ============================ SCRIPTS ============================ -->
+  <script>
+    // Year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click', ()=> mobileNav.classList.toggle('hidden'));
+
+    // Scroll progress & nav shadow
+    const bar = document.getElementById('scrollbar');
+    const header = document.getElementById('nav');
+    window.addEventListener('scroll', ()=>{
+      const h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (sc / max) * 100 + '%';
+      header.classList.toggle('scrolled', sc > 12);
+    }, {passive:true});
+
+    // Intersection reveal
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          if(e.target.classList.contains('stagger')) e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:.16, rootMargin:'0px 0px -60px 0px'});
+    document.querySelectorAll('.sa').forEach(el=> io.observe(el));
+
+    // Gentle parallax for orbs
+    const parallax = (e)=>{
+      const amount = 20;
+      document.querySelectorAll('.orb').forEach((o, i)=>{
+        const x = (window.innerWidth/2 - e.clientX) / (amount + i*10);
+        const y = (window.innerHeight/2 - e.clientY) / (amount + i*10);
+        o.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    };
+    window.addEventListener('mousemove', parallax, {passive:true});
+
+    // Smooth anchor scrolling (fallback for older browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length > 1){
+          const target = document.querySelector(id);
+          if(target){
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+            if(!mobileNav.classList.contains('hidden')) mobileNav.classList.add('hidden');
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
